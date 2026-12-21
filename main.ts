@@ -8,7 +8,8 @@ const data = JSON.parse(readFileSync(source, "utf8"));
 
 if (!data || !Array.isArray(data.posts)) throw new Error("POSTS.json must have a posts array");
 const posts: string[] = data.posts;
-if (posts.length < 1 || posts.length > 4) throw new Error(`expected 1-4 posts, got ${posts.length}`);
+if (posts.length < 1 || posts.length > 4)
+  throw new Error(`POSTS.json must list between 1 and 4 posts, but it lists ${posts.length}`);
 
 const pattern = /^https:\/\/x\.com\/sjwlowic\/status\/(\d+)$/;
 const ids: bigint[] = [];
